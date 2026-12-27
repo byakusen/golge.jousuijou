@@ -277,6 +277,87 @@
     .ask{display:none;}
     .tabs{margin-left:0;}
   }
+
+  /* ── 問題の画面（見出しのカード・問題のカード・下のボタン） ── */
+  .panel:has(#vQuiz.on){background:transparent; box-shadow:none; padding:0;}
+  #vQuiz.on{gap:.55rem;}
+  .qtop{flex:0 0 auto; background:#fff; border:.14rem solid #dde6ee; border-radius:.9rem;
+    box-shadow:0 .15rem .5rem rgba(27,74,104,.1); padding:.5rem .7rem .6rem; display:flex; flex-direction:column; gap:.45rem;}
+  .qrow{display:flex; align-items:center; gap:.4rem; flex-wrap:wrap;}
+  .qtop .subtabs{margin:0; gap:.35rem; flex-wrap:wrap;}
+  .qtop .st{background:#fff; border:.14rem solid #c9d6e0; border-radius:.5rem; color:#4a6b7d;
+    font-size:1rem; padding:.22rem .75rem; transition:background .15s, border-color .15s;}
+  .qtop .st.on{background:var(--ai); border-color:var(--ai); color:#fff;}
+  .qtop .st:hover:not(.on){border-color:var(--kin);}
+  .qtop .dots{display:flex; gap:.35rem; flex-wrap:wrap; margin-left:.2rem;}
+  .qtop .dot{width:auto; height:auto; min-width:2.6rem; border-radius:.5rem; border:.14rem solid #c9d6e0;
+    background:#fff; color:#4a6b7d; font-size:1rem; font-weight:700; text-align:center; padding:.18rem .45rem;
+    transform:none; transition:background .2s, color .2s, border-color .2s;}
+  .qtop .dot.on{background:#eef4f8; background-image:none; border-color:#c9d6e0; color:#8aa3b3; transform:none;}
+  .qtop .dot.cur{background:var(--ai); border-color:var(--ai); color:#fff;}
+  .qscore{margin-left:auto; font-size:1rem; font-weight:700; color:#4a6b7d; white-space:nowrap;}
+  .qscore b{color:var(--syu); font-size:1.15em;}
+  .qtop .qhead{border:none; padding:.45rem 1rem; background:#e9f1f8; border-left:.42rem solid var(--ai);
+    border-radius:.4rem; color:#1d3b53; font-size:1.45rem; letter-spacing:.06em; line-height:1.5;}
+  .qtop .qhead .qold{display:none;}
+  .qtop .qhead .sub{margin:0; font-size:1em; font-weight:700; color:inherit;}
+  .qcard{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:auto;
+    background:#fff; border:.14rem solid #dde6ee; border-radius:.9rem;
+    box-shadow:0 .15rem .5rem rgba(27,74,104,.1); padding:.7rem 1.2rem .5rem;}
+  .qcard .saybox{background:transparent; border:none; border-radius:0; margin:0; padding:.4rem .2rem .7rem;}
+  .qcard .say{font-size:1.65rem; line-height:2.05; font-weight:500; text-indent:0; letter-spacing:.04em;}
+  .qcard .say::before{content:""; display:inline-block; width:.95em; height:.95em; border-radius:50%;
+    background:#2f6fb0; margin-right:.45em; vertical-align:-.12em;}
+  [data-q="sort"] .qcard .say::before{display:none;}
+  .qcard .blank{min-width:5.5em; min-height:1.6em; background:#fdf3cf; border:.14rem solid #f0d78a; border-bottom:.28rem solid var(--kin);
+    border-radius:.5rem; padding:0 .5em; line-height:1.55; vertical-align:middle;}
+  .qcard .choices{border-top:.14rem dashed #cfdbe5; padding-top:.8rem;}
+  .qcard :where(.opt){background:#fff; border:.16rem solid #cfdbe5; border-radius:.9rem; color:#1d3b53;
+    box-shadow:0 .14rem 0 #dbe5ee;}
+  [data-q="word"] .qcard .choices,[data-q="pick"] .qcard .choices{display:flex !important; flex-wrap:wrap; justify-content:center; gap:.6rem;}
+  [data-q="word"] .qcard .opt{font-size:1.6rem; padding:.5rem 1.5rem; min-width:6.5em; letter-spacing:.06em;}
+  [data-q="pick"] .qcard .opt{min-width:4.6rem; padding:.35rem 1rem;}
+  [data-q="multi"] .qcard .saybox{padding:.3rem .2rem .6rem;}
+  [data-q="multi"] .qcard .say{font-size:1.5rem; line-height:1.85; text-align:left;}
+  [data-q="multi"] .qcard .opt{font-size:1.4rem; font-weight:700; line-height:1.55; padding:.4rem 1rem;}
+  [data-q="order"] .qcard .say{font-size:1.5rem; line-height:1.95;}
+  [data-q="order"] .qcard .opt{font-size:1.4rem; padding:.45rem .3rem;}
+  .qcard .msg{padding-top:.3rem;}
+  .qhint{display:none; min-height:0; margin:0; opacity:1;}
+  .qhint.on{display:block; animation:qfade .25s ease-out;}
+  .qfoot{flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:.6rem;}
+  .qfoot .hintbtn{margin:0; font-size:1.1rem; padding:.4rem 1.3rem; box-shadow:0 .12rem .35rem rgba(169,122,18,.18);}
+  .redo{background:#fff; border:.14rem solid #cfdbe5; border-radius:999px; color:#4a6b7d; font-weight:700;
+    font-size:1.05rem; padding:.4rem 1.3rem; transition:border-color .15s, background .15s;}
+  .redo:hover,.redo:focus-visible{border-color:var(--kin); background:#fffaf0; outline:none;}
+  body.testing .redo{visibility:hidden;}
+  #vQuiz:has(.result.on) .qcard,#vQuiz:has(.result.on) .qfoot{display:none;}
+  .result.on{background:#fff; border:.14rem solid #dde6ee; border-radius:.9rem; box-shadow:0 .15rem .5rem rgba(27,74,104,.1);}
+  @keyframes qfade{from{opacity:0; transform:translateY(.3rem);} to{opacity:1; transform:none;}}
+  /* ヒントが出ているときは、問題の文字を少し小さくして、1画面におさめる */
+  #vQuiz:has(.qhint.on) .qcard .say{font-size:1.45rem; line-height:1.85;}
+  #vQuiz[data-q="multi"]:has(.qhint.on) .qcard .say{font-size:1.3rem; line-height:1.7;}
+  #vQuiz[data-q="multi"]:has(.qhint.on) .qcard .opt{font-size:1.22rem; padding:.28rem .9rem;}
+  @media (max-aspect-ratio:1/1){
+    .qtop{padding:.4rem .5rem .45rem; gap:.35rem;}
+    .qtop .qhead{font-size:1.1rem; padding:.3rem .7rem;}
+    .qcard{padding:.45rem .7rem .35rem;}
+    .qcard .saybox{padding:.2rem .1rem .45rem;}
+    .qcard .say{font-size:1.2rem; line-height:1.8;}
+    .qcard .choices{padding-top:.55rem;}
+    [data-q="word"] .qcard .opt{font-size:1.2rem; padding:.35rem .9rem;}
+    [data-q="order"] .qcard .say{font-size:1.15rem; line-height:1.75;}
+    [data-q="order"] .qcard .opt{font-size:1.1rem; padding:.3rem .2rem;}
+    [data-q="multi"] .qcard .say{font-size:1.1rem; line-height:1.65;}
+    [data-q="multi"] .qcard .opt{font-size:1.05rem; line-height:1.45; padding:.25rem .7rem;}
+    #vQuiz:has(.qhint.on) .qcard .say{font-size:1.05rem; line-height:1.6;}
+    #vQuiz[data-q="multi"]:has(.qhint.on) .qcard .say{font-size:1rem; line-height:1.5;}
+    #vQuiz[data-q="multi"]:has(.qhint.on) .qcard .opt{font-size:.95rem; padding:.2rem .6rem;}
+    .qhint{font-size:1rem; line-height:1.6; padding:.35rem .6rem;}
+    .qfoot .hintbtn,.redo{font-size:.95rem; padding:.3rem 1rem;}
+    .qtop .st,.qtop .dot,.qscore{font-size:.85rem;}
+    .qtop .dot{min-width:2.1rem; padding:.12rem .3rem;}
+  }
 </style>
 </head>
 <body>
@@ -307,17 +388,22 @@
     </div>
 
     <div class="view" id="vQuiz">
-      <div class="subtabs" id="subtabs"></div>
-      <div class="qhead" id="qhead">
-        <span>もんだい</span><b id="qnum">1</b><span>／<span id="qall">4</span></span>
-        <span class="dots" id="dots"></span>
-        <span class="sub" id="qsub"></span>
-        <button class="hintbtn" id="hintbtn">ヒント</button>
+      <div class="qtop">
+        <div class="qrow">
+          <div class="subtabs" id="subtabs"></div>
+          <span class="dots" id="dots"></span>
+          <span class="qscore">○ <b id="qok">0</b> / <span id="qof">0</span></span>
+        </div>
+        <div class="qhead" id="qhead">
+          <span class="qold">もんだい<b id="qnum">1</b>／<span id="qall">4</span></span>
+          <span class="sub" id="qsub"></span>
+        </div>
       </div>
-      <p class="qhint" id="qhint"></p>
-      <div class="saybox" id="saybox"><p class="say" id="say"></p></div>
-      <div class="choices" id="choices"></div>
-      <p class="msg" id="msg"></p>
+      <div class="qcard">
+        <div class="saybox" id="saybox"><p class="say" id="say"></p></div>
+        <div class="choices" id="choices"></div>
+        <p class="msg" id="msg"></p>
+      </div>
       <div class="result" id="result">
         <img id="resultImg" alt="はなまる">
         <p class="score"></p>
@@ -325,6 +411,11 @@
           <button class="again" id="again">もういちど</button>
           <button class="again miss" id="retry" hidden></button>
         </div>
+      </div>
+      <p class="qhint" id="qhint"></p>
+      <div class="qfoot">
+        <button class="hintbtn" id="hintbtn">💡 ヒント</button>
+        <button class="redo" id="redo">やりなおす</button>
       </div>
     </div>
   </section>
@@ -960,7 +1051,8 @@ function startList(list, ord){
   ordered=ord; BASEQ=list;
   const n=BASEQ.length;
   el('qall').textContent=n;
-  el('dots').innerHTML=BASEQ.map(()=>'<span class="dot"></span>').join('');
+  el('dots').innerHTML=BASEQ.map((q,k)=>'<span class="dot">('+(k+1)+')</span>').join('');
+  el('qof').textContent=n;
   el('dots').style.display=n>10?'none':'';   /* もんだいが多いときは数字だけ */
   dots=[...el('dots').children];
   document.querySelector('.result .score').innerHTML=n+'もんちゅう <em id="score">0</em> もん せいかい！';
@@ -1010,7 +1102,12 @@ function render(){
   resetHint();
   vQuiz.dataset.q=q.mode;
   el('qnum').textContent=i+1;
-  el('qsub').textContent=SECTIONS[sec].sets[setIdx].sub;
+  dots.forEach((d,k)=>d.classList.toggle('cur',k===i));
+  el('qsub').innerHTML=q.mode==='word'?'（　）にあう ことばを えらびましょう。'
+    :q.mode==='pick'?'あてはまる '+(/^[①-⑨]$/.test(CURCARDS[0].k)?R('番号','ばんごう'):R('記号','きごう'))+'を えらびましょう。'
+    :q.mode==='multi'?R('正','ただ')+'しいものを '+q.need+'つ えらびましょう。'
+    :q.mode==='order'?'じゅん'+R('番','ばん')+'に えらびましょう。'
+    :q.mode==='sort'?'なかまに '+R('分','わ')+'けましょう。':'';
   el('say').innerHTML=q.text;
   msg.textContent='';
   clearCards();
@@ -1060,6 +1157,7 @@ function hanamaru(){ const b=el('big'); b.classList.remove('go'); void b.offsetW
 function award(){                       /* 1回で当たったら○、まちがえた問題は控えておく */
   if(curWrong) MISSED.push(QS[i]); else score++;
   dots[i].classList.add('on');
+  el('qok').textContent=score;
 }
 function correct(target){
   locked=true; award();
@@ -1116,6 +1214,7 @@ function finish(){
 function reset(){
   clearTimeout(nextTimer);
   i=0; score=0; locked=false; hit=0; MISSED=[];
+  el('qok').textContent=0;
   QS=(ordered?BASEQ.slice():shuffle(BASEQ)).map(q=>q.opts?{...q,opts:shuffle(q.opts)}:q);
   dots.forEach(d=>d.classList.remove('on'));
   el('qhead').style.display=''; el('saybox').style.display='';
@@ -1126,6 +1225,7 @@ function reset(){
 
 el('again').addEventListener('click',reset);
 el('retry').addEventListener('click',()=>{ if(MISSED.length) startList(MISSED.slice(), true); });
+el('redo').addEventListener('click',()=>{ if(BASEQ.length) reset(); });
 loadSection();
 </script>
 
